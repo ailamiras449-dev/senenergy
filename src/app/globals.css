@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-white text-navy-900 antialiased; text-rendering: optimizeLegibility; }
+  section[id] { scroll-margin-top: 72px; }
+  ::selection { @apply bg-brand/30; }
+  :focus-visible { @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-transparent; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-semibold transition duration-300 will-change-transform active:scale-[.98]; }
+  .btn-primary { @apply btn bg-brand text-navy-950 shadow-[0_8px_30px_-8px_rgba(61,190,90,.6)] hover:bg-brand-light hover:-translate-y-0.5; }
+  .btn-ghost { @apply btn border border-white/25 bg-white/5 text-white backdrop-blur hover:bg-white/15 hover:-translate-y-0.5; }
+  .btn-dark { @apply btn bg-navy-800 text-white hover:bg-navy-700 hover:-translate-y-0.5; }
+  .eyebrow { @apply mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.2em] text-brand-dark; }
+  .eyebrow::before { content: ""; @apply h-px w-8 bg-current; }
+  .h2 { @apply text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl; }
+  .card { @apply rounded-3xl border border-mist-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-24px_rgba(6,20,48,.35)]; }
+  .input { @apply w-full rounded-xl border border-mist-200 bg-white px-4 py-3 text-[15px] text-navy-900 placeholder:text-mist-400 transition focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15; }
+  .input[aria-invalid="true"] { @apply border-red-400 focus:border-red-500 focus:ring-red-500/15; }
+  .label { @apply mb-1.5 block text-sm font-medium text-navy-800; }
+}
+
+/* Скролл кезінде пайда болу анимациясы */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--delay, 0ms); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
